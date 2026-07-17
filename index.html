@@ -180,6 +180,29 @@
             animation: headShake 0.4s ease-in-out;
         }
 
+        /* --- 10 DISTINCT CUTE CAT MOVEMENT ANIMATIONS --- */
+        @keyframes bounceCat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px) scaleY(1.1); } }
+        @keyframes spinCat { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        @keyframes peekCat { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(-15px) rotate(-5deg); } }
+        @keyframes shimmyCat { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+        @keyframes stretchCat { 0%, 100% { transform: scale(1); } 50% { transform: scaleY(1.25) scaleX(0.85); } }
+        @keyframes squishCat { 0%, 100% { transform: scale(1); } 50% { transform: scaleX(1.3) scaleY(0.7); } }
+        @keyframes tiltLeft { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-25deg); } }
+        @keyframes tiltRight { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(25deg); } }
+        @keyframes hopCat { 0%, 100% { transform: translateY(0) scale(1); } 40% { transform: translateY(-30px) scale(1.05); } 70% { transform: translateY(0) scaleY(0.85); } }
+        @keyframes wiggleCat { 0%, 100% { transform: rotate(0); } 33% { transform: rotate(-8deg); } 66% { transform: rotate(8deg); } }
+
+        .move-0 { animation: bounceCat 0.4s ease-in-out; }
+        .move-1 { animation: spinCat 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .move-2 { animation: peekCat 0.5s ease-in-out; }
+        .move-3 { animation: shimmyCat 0.3s linear infinite alternate; animation-iteration-count: 2; }
+        .move-4 { animation: stretchCat 0.4s ease-out; }
+        .move-5 { animation: squishCat 0.4s ease-in-out; }
+        .move-6 { animation: tiltLeft 0.4s ease; }
+        .move-7 { animation: tiltRight 0.4s ease; }
+        .move-8 { animation: hopCat 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+        .move-9 { animation: wiggleCat 0.3s ease infinite; animation-iteration-count: 2; }
+
         /* Cat Speech Bubble */
         .cat-speech-bubble {
             position: absolute;
@@ -302,14 +325,14 @@
             opacity: 1;
         }
 
-        /* DYNAMIC "BOOM" EXPLOSION LAYER */
+        /* SAFE AUTOMATIC SCALING FOR THE BOOM TEXT SCREEN */
         .boom-screen {
             position: fixed;
             top: 0;
             left: 0;
             width: 100vw;
             height: 100vh;
-            background: radial-gradient(circle, #ff0a54 0%, #ff477e 70%, #ff85a2 100%);
+            background: radial-gradient(circle circle at 50% 50%, #ff0a54 0%, #ff477e 70%, #ff85a2 100%);
             display: flex;
             justify-content: center;
             align-items: center;
@@ -318,26 +341,30 @@
             pointer-events: none;
             transition: opacity 0.4s ease;
             overflow: hidden;
+            padding: 20px;
         }
         .boom-screen.active {
             opacity: 1;
             pointer-events: auto;
         }
         .boom-text {
-            font-size: 90px;
+            font-size: clamp(32px, 12vw, 55px);
             font-weight: 900;
             color: #ffffff;
             text-transform: uppercase;
-            letter-spacing: -2px;
-            transform: scale(0.1) rotate(-15deg);
-            text-shadow: 0 10px 0 #c1121f, 0 20px 30px rgba(0,0,0,0.5);
-            transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.5);
+            letter-spacing: -1px;
+            text-align: center;
+            white-space: nowrap;
+            transform: scale(0.2) rotate(-4deg);
+            text-shadow: 0 4px 0 #c1121f, 0 10px 15px rgba(0,0,0,0.3);
+            transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.4);
+            width: 100%;
         }
         .boom-screen.active .boom-text {
-            transform: scale(1.3) rotate(-5deg);
+            transform: scale(1.0) rotate(-4deg);
         }
 
-        /* MAIN BIRTHDAY REALM (GLOW-UP GLASS CARD VIEW) */
+        /* MAIN BIRTHDAY REALM */
         .birthday-realm {
             width: 100vw;
             height: 100vh;
@@ -356,7 +383,6 @@
             pointer-events: auto;
         }
 
-        /* Premium Frosted Glass Container */
         .glass-card {
             background: rgba(255, 255, 255, 0.7);
             backdrop-filter: blur(16px);
@@ -367,12 +393,12 @@
             width: 100%;
             max-width: 360px;
             text-align: center;
-            box-shadow: 0 20px 50px rgba(255, 71, 126, 0.12), 
-                        inset 0 0 20px rgba(255, 255, 255, 0.5);
+            box-shadow: 0 20px 50px rgba(255, 71, 126, 0.12), inset 0 0 20px rgba(255, 255, 255, 0.5);
             display: flex;
             flex-direction: column;
             align-items: center;
             position: relative;
+            z-index: 10;
         }
 
         .main-header {
@@ -390,7 +416,7 @@
             margin-bottom: 20px;
         }
 
-        /* --- Beautiful 3D Cake Area --- */
+        /* --- 3D Cake Area --- */
         .cake-stage {
             position: relative;
             width: 240px;
@@ -444,7 +470,6 @@
             box-shadow: inset 0 -4px 10px rgba(0,0,0,0.1), 0 6px 12px rgba(193, 18, 31, 0.2);
         }
 
-        /* Cute Frosted Drips details */
         .cream-drip {
             position: absolute;
             top: 13px;
@@ -511,7 +536,7 @@
             100% { transform: scale(1.05) rotate(2deg); }
         }
 
-        /* --- Premium CTA Glow Button --- */
+        /* --- Button --- */
         .glow-button {
             background: linear-gradient(135deg, #ff477e 0%, #ff7096 100%);
             color: white;
@@ -529,7 +554,7 @@
             transform: scale(0.96);
         }
 
-        /* ================= ORIGINAL STYLE GIFT BOX ================= */
+        /* ================= GIFT BOX ================= */
         .gift-wrapper {
             position: fixed;
             top: 50%;
@@ -628,7 +653,7 @@
             transform: rotate(45deg);
         }
 
-        /* ================= PREMIUM SCROLLABLE TWO-PART WISH MODALS ================= */
+        /* ================= SCROLLABLE WISH MODALS ================= */
         .wish-modal {
             position: fixed;
             top: 0;
@@ -659,12 +684,13 @@
             padding: 25px 20px;
             width: 100%;
             max-width: 340px;
-            max-height: 85vh; /* Prevents overflow off the phone screen entirely */
+            max-height: 85vh;
             display: flex;
             flex-direction: column;
             box-shadow: 0 15px 35px rgba(255, 71, 126, 0.2);
             transform: scale(0.9);
             transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.2);
+            z-index: 210;
         }
         .wish-modal.active .wish-card {
             transform: scale(1);
@@ -676,63 +702,28 @@
             font-weight: 850;
             margin-bottom: 15px;
             text-align: center;
-            flex-shrink: 0; /* Ensures the header stays locked on top */
+            flex-shrink: 0;
         }
 
-        /* Scrollable content box so everything fits and is perfectly legible */
         .wish-scroll-content {
             overflow-y: auto;
             flex-grow: 1;
             padding-right: 6px;
             margin-bottom: 20px;
             text-align: center;
-            -webkit-overflow-scrolling: touch; /* Butter-smooth iOS scroll */
+            -webkit-overflow-scrolling: touch;
         }
 
-        /* Elegant scrollbar styling */
-        .wish-scroll-content::-webkit-scrollbar {
-            width: 4px;
-        }
-        .wish-scroll-content::-webkit-scrollbar-thumb {
-            background-color: #ffccd5;
-            border-radius: 10px;
-        }
+        .wish-scroll-content::-webkit-scrollbar { width: 4px; }
+        .wish-scroll-content::-webkit-scrollbar-thumb { background-color: #ffccd5; border-radius: 10px; }
 
-        .wish-text {
-            font-size: 14px;
-            line-height: 1.6;
-            color: #4a2840;
-            white-space: pre-line; /* Keeps paragraphs spaced nicely */
-        }
+        .wish-text { font-size: 14px; line-height: 1.6; color: #4a2840; white-space: pre-line; }
+        .modal-btn { background: #ff477e; color: #ffffff; border: none; padding: 12px 24px; font-weight: 800; font-size: 14px; border-radius: 50px; cursor: pointer; box-shadow: 0 4px 10px rgba(255, 71, 126, 0.3); flex-shrink: 0; width: 100%; }
 
-        .modal-btn {
-            background: #ff477e;
-            color: #ffffff;
-            border: none;
-            padding: 12px 24px;
-            font-weight: 800;
-            font-size: 14px;
-            border-radius: 50px;
-            cursor: pointer;
-            box-shadow: 0 4px 10px rgba(255, 71, 126, 0.3);
-            flex-shrink: 0; /* Keeps button aligned at bottom */
-            width: 100%;
-        }
+        .bg-deco { position: absolute; font-size: 22px; opacity: 0.3; animation: drift 5s infinite ease-in-out alternate; pointer-events: none; }
+        @keyframes drift { 0% { transform: translateY(0) rotate(0deg); } 100% { transform: translateY(-15px) rotate(15deg); } }
 
-        /* Background floating decorative icons */
-        .bg-deco {
-            position: absolute;
-            font-size: 22px;
-            opacity: 0.3;
-            animation: drift 5s infinite ease-in-out alternate;
-            pointer-events: none;
-        }
-        @keyframes drift {
-            0% { transform: translateY(0) rotate(0deg); }
-            100% { transform: translateY(-15px) rotate(15deg); }
-        }
-
-        /* ================= NEW: CUTE MUSIC PLAYING FINAL SCREEN ================= */
+        /* ================= MUSIC PLAYING FINAL SCREEN ================= */
         .music-realm {
             position: fixed;
             top: 0;
@@ -751,10 +742,7 @@
             padding: 20px;
             text-align: center;
         }
-        .music-realm.active {
-            opacity: 1;
-            pointer-events: auto;
-        }
+        .music-realm.active { opacity: 1; pointer-events: auto; }
 
         .music-card {
             background: #ffffff;
@@ -768,31 +756,27 @@
             flex-direction: column;
             align-items: center;
             position: relative;
+            z-index: 10;
         }
 
-        /* Pulsing Decorative Cherry Blossom Behind Cat Frame */
-        .floating-heart {
-            position: absolute;
-            top: -20px;
-            font-size: 38px;
-            animation: floatHeart 1.5s ease-in-out infinite alternate;
-        }
-        @keyframes floatHeart {
-            0% { transform: translateY(0) scale(1); }
-            100% { transform: translateY(-10px) scale(1.15); filter: drop-shadow(0 4px 10px rgba(255,71,126,0.4)); }
-        }
+        .floating-heart { position: absolute; top: -20px; font-size: 38px; animation: floatHeart 1.5s ease-in-out infinite alternate; }
+        @keyframes floatHeart { 0% { transform: translateY(0) scale(1); } 100% { transform: translateY(-10px) scale(1.15); filter: drop-shadow(0 4px 10px rgba(255,71,126,0.4)); } }
 
         .final-cat-speech {
             background: #ffe5ec;
             border: 2px solid #ff477e;
             padding: 10px 15px;
             border-radius: 15px;
-            font-size: 14px;
+            font-size: 13px;
             font-weight: 800;
             color: #ff477e;
             margin-bottom: 25px;
             line-height: 1.4;
-            max-width: 90%;
+            max-width: 95%;
+            min-height: 56px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             box-shadow: 0 4px 10px rgba(0,0,0,0.03);
             position: relative;
         }
@@ -809,23 +793,8 @@
             width: 0;
         }
 
-        /* Custom Audio Visualizer Equalizer */
-        .visualizer-container {
-            display: flex;
-            justify-content: center;
-            align-items: flex-end;
-            gap: 5px;
-            height: 45px;
-            width: 100%;
-            margin-top: 25px;
-        }
-        .bar {
-            width: 6px;
-            background: linear-gradient(to top, #ff477e, #ff85a2);
-            border-radius: 3px;
-            animation: bounceBar 1s infinite ease-in-out alternate;
-            height: 5px;
-        }
+        .visualizer-container { display: flex; justify-content: center; align-items: flex-end; gap: 5px; height: 45px; width: 100%; margin-top: 25px; }
+        .bar { width: 6px; background: linear-gradient(to top, #ff477e, #ff85a2); border-radius: 3px; animation: bounceBar 1s infinite ease-in-out alternate; height: 5px; }
         .bar:nth-child(1) { animation-delay: 0.1s; animation-duration: 0.6s; }
         .bar:nth-child(2) { animation-delay: 0.3s; animation-duration: 0.9s; }
         .bar:nth-child(3) { animation-delay: 0.0s; animation-duration: 0.7s; }
@@ -834,53 +803,50 @@
         .bar:nth-child(6) { animation-delay: 0.4s; animation-duration: 0.6s; }
         .bar:nth-child(7) { animation-delay: 0.1s; animation-duration: 0.9s; }
 
-        @keyframes bounceBar {
-            0% { height: 6px; }
-            100% { height: 40px; }
+        @keyframes bounceBar { 0% { height: 6px; } 100% { height: 40px; } }
+        .song-title-badge { margin-top: 15px; background: #ffccd5; color: #ff477e; padding: 4px 12px; border-radius: 20px; font-size: 11px; font-weight: bold; letter-spacing: 0.5px; text-transform: uppercase; }
+
+        /* CONTINUOUS EMOJI CONFETTI STYLING */
+        .confetti { 
+            position: fixed; 
+            font-size: var(--sz); 
+            pointer-events: none; 
+            z-index: 1; 
+            animation: fall var(--dur) linear forwards; 
+        }
+        @keyframes fall { 
+            0% { transform: translateY(-50px) rotate(0deg); opacity: 0; } 
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(105vh) rotate(var(--rot)); opacity: 0; } 
         }
 
-        .song-title-badge {
-            margin-top: 15px;
-            background: #ffccd5;
-            color: #ff477e;
-            padding: 4px 12px;
-            border-radius: 20px;
-            font-size: 11px;
-            font-weight: bold;
-            letter-spacing: 0.5px;
-            text-transform: uppercase;
-        }
-
-        /* Confetti elements */
-        .confetti {
+        /* --- INTERACTIVE MULTI-EMOJI TOUCH STYLES --- */
+        .click-butterfly {
             position: fixed;
-            width: var(--sz);
-            height: var(--sz);
-            background: var(--bg);
-            border-radius: var(--rd, 0);
+            font-size: 28px;
             pointer-events: none;
-            z-index: 130;
-            animation: fall var(--dur) linear forwards;
+            z-index: 999;
+            animation: flyAway 0.8s cubic-bezier(0.25, 1, 0.5, 1) forwards;
         }
-        @keyframes fall {
-            0% { transform: translateY(-50px) rotate(0deg); opacity: 1; }
-            100% { transform: translateY(105vh) rotate(360deg); opacity: 0; }
+        @keyframes flyAway {
+            0% { transform: translate(-50%, -50%) scale(0.4) rotate(0deg); opacity: 1; }
+            50% { transform: translate(var(--xMove), calc(-50px + var(--yMove))) scale(1.3) rotate(var(--rot)); opacity: 0.9; }
+            100% { transform: translate(calc(var(--xMove) * 1.6), -150px) scale(0.7) rotate(calc(var(--rot) * 1.5)); opacity: 0; }
         }
     </style>
 </head>
 <body>
 
-    <!-- ================= AUDIO COMPONENT ================= -->
     <audio id="bday-music" loop preload="auto">
         <source src="JVKE_-_her_(mp3.pm).mp3" type="audio/mpeg">
     </audio>
 
-    <!-- Background decoration vectors -->
     <div class="bg-deco" style="top: 10%; left: 8%;">✨</div>
     <div class="bg-deco" style="top: 15%; right: 10%; animation-delay: 1.5s;">🌸</div>
     <div class="bg-deco" style="bottom: 12%; left: 12%; animation-delay: 0.8s;">💖</div>
 
-    <!-- ================= MOBILE PASSCODE SCREEN ================= -->
+    <!-- ================= PASSCODE SCREEN ================= -->
     <div class="passcode-container" id="lock-screen">
         <div class="cat-section">
             <div class="heart-frame">
@@ -927,33 +893,31 @@
         </div>
     </div>
 
-    <!-- ================= 3, 2, 1 COUNTDOWN LAYER ================= -->
+    <!-- ================= COUNTDOWN LAYER ================= -->
     <div class="countdown-screen" id="count-screen">
         <div class="countdown-number" id="count-val">3</div>
     </div>
 
-    <!-- ================= HIGH-IMPACT BOOM TRANSITION SCREEN ================= -->
+    <!-- ================= BOOM TRANSITION SCREEN ================= -->
     <div class="boom-screen" id="boom-transition">
         <div class="boom-text">BOOM! 💥</div>
     </div>
 
-    <!-- ================= MAIN BIRTHDAY REALM (GLOW-UP GRAPHICS) ================= -->
+    <!-- ================= MAIN BIRTHDAY REALM ================= -->
     <div class="birthday-realm" id="bday-scene">
         <div class="glass-card">
             <h1 class="main-header">Happy Birthday, Sherly! 🎉</h1>
             <p class="sub-text" id="instruction-subtext">Blow out the candles on your cake!</p>
 
-            <!-- Dynamic Tiered Cake Area -->
             <div class="cake-stage">
                 <div class="cake-shadow"></div>
                 
-                <!-- Tier 3 (Top) -->
+                <!-- Tier 3 -->
                 <div class="cake-tier" style="--w: 130px; --h: 50px; --z: 3;">
                     <div class="tier-top"></div>
                     <div class="cream-drip"></div>
                     <div class="tier-wall"></div>
                     
-                    <!-- Candles -->
                     <div class="candle-box">
                         <div class="candle">
                             <div class="flame" id="flame-1"></div>
@@ -966,14 +930,14 @@
                     </div>
                 </div>
 
-                <!-- Tier 2 (Middle) -->
+                <!-- Tier 2 -->
                 <div class="cake-tier" style="--w: 175px; --h: 60px; --z: 2;">
                     <div class="tier-top"></div>
                     <div class="cream-drip"></div>
                     <div class="tier-wall"></div>
                 </div>
 
-                <!-- Tier 1 (Base) -->
+                <!-- Tier 1 -->
                 <div class="cake-tier" style="--w: 220px; --h: 70px; --z: 1;">
                     <div class="tier-top"></div>
                     <div class="cream-drip"></div>
@@ -985,10 +949,9 @@
         </div>
     </div>
 
-    <!-- ================= ORIGINAL STYLE GIFT BOX ================= -->
+    <!-- ================= GIFT BOX ================= -->
     <div class="gift-wrapper" id="gift-dock">
-        <h2 style="color: #ff477e; font-size: 18px; margin-bottom: 20px; font-weight: 800; text-shadow: 0 2px 4px rgba(0,0,0,0.05);">A Special Gift Appeared! 🎁</h2>
-        
+        <h2 style="color: #ff477e; font-size: 18px; margin-bottom: 20px; font-weight: 800;">A Special Gift Appeared! 🎁</h2>
         <div class="gift-container" onclick="openGift()">
             <div class="gift-bow">
                 <div class="bow-loop"></div>
@@ -1002,11 +965,10 @@
                 <div class="gift-ribbon-h"></div>
             </div>
         </div>
-        
         <p style="color: #ff477e; margin-top: 15px; font-weight: bold; font-size: 13px;">Click to Open</p>
     </div>
 
-    <!-- ================= LETTER 1: HAPPY BIRTHDAY ================= -->
+    <!-- ================= LETTER 1 ================= -->
     <div class="wish-modal" id="wish-popup-1">
         <div class="wish-card">
             <h2 class="wish-title">Happy Birthday ❤️</h2>
@@ -1027,7 +989,7 @@
         </div>
     </div>
 
-    <!-- ================= LETTER 2: A LITTLE SOMETHING ================= -->
+    <!-- ================= LETTER 2 ================= -->
     <div class="wish-modal" id="wish-popup-2">
         <div class="wish-card">
             <h2 class="wish-title" style="font-size: 19px;">A Little Something I Wanted To Say ❤️</h2>
@@ -1052,18 +1014,18 @@
         </div>
     </div>
 
-    <!-- ================= CUTE MUSIC PLAYING FINAL SCREEN ================= -->
+    <!-- ================= FINAL MUSIC SCREEN ================= -->
     <div class="music-realm" id="music-scene">
         <div class="music-card">
             <div class="floating-heart">🌸</div>
             
-            <div class="final-cat-speech">
-                Enjoy listening to your favorite music now! 🐾✨
+            <div class="final-cat-speech" id="final-speech">
+                Tap the cat to see what it has to say to you! 🐾✨
             </div>
 
-            <div class="heart-frame" style="width: 140px; height: 140px; box-shadow: none; border-color: #ff85a2;">
+            <div class="heart-frame" style="width: 140px; height: 140px; box-shadow: none; border-color: #ff85a2; cursor: pointer;" onclick="playWithCat()">
                 <div class="cute-cat">
-                    <div class="cat-head">
+                    <div class="cat-head" id="final-cat-head">
                         <div class="cat-ear"></div>
                         <div class="cat-ear right"></div>
                         <div class="cat-eyes">
@@ -1077,7 +1039,6 @@
                 </div>
             </div>
 
-            <!-- Equalizer Visualizer Bars -->
             <div class="visualizer-container">
                 <div class="bar"></div>
                 <div class="bar"></div>
@@ -1088,6 +1049,7 @@
                 <div class="bar"></div>
             </div>
 
+            <p style="color: #ff7096; font-size: 13px; font-weight: 700; margin-top: 15px; margin-bottom: -5px;">Listen to one of ur fav song now! ✨</p>
             <div class="song-title-badge">Now Playing: JVKE - HER 🎵</div>
         </div>
     </div>
@@ -1096,6 +1058,31 @@
         const PIN_SECRET = "2305";
         let enteredPIN = "";
         let audioCtx = null;
+        let featuresUnlocked = false;
+
+        const customEmojis = ["🌸", "✨", "🦋", "🎊", "🎉", "🎈", "🎆", "🎀", "🎁", "🌻", "💖", "🍓", "🍰", "🍭"];
+
+        const cuteErrorMessages = [
+            "Wrong code! Try again! 🐾",
+            "Not quite right, try again! 🌸",
+            "Mee-oww! Incorrect PIN! 💕",
+            "Oopsie! Try one more time! ✨",
+            "Hmm, that's not it! 🙀"
+        ];
+
+        // 10 Wholesome cat compliments celebrating her talents directly
+        const catHappySpeeches = [
+            "Meow! Your singing voice is absolutely beautiful! 🎤✨",
+            "Purrr... You are an incredibly talented artist! 🎨🌸",
+            "You have the absolute kindest energy ever! 🌻",
+            "Meow! You are a truly wonderful and supportive friend! 🎀",
+            "Your creative vibe makes everyone around you so happy! 🎈",
+            "You are a 10/10 friend, I'm so glad this page was made for you! 🎁",
+            "Purrr... Your voice and art bring so much beauty into the world! 🎊",
+            "You are patient, thoughtful, and completely amazing! 👑",
+            "Purrr... You are the kind of supportive friend everyone needs! 💕",
+            "Meow! Wishing you a spectacular and beautiful day! 🌟"
+        ];
 
         function clickSound(freq, duration = 0.1) {
             try {
@@ -1114,13 +1101,57 @@
             } catch(e){}
         }
 
+        // --- DYNAMIC TARGETED EMOJI PARTICLES ON CLICK ---
+        window.addEventListener('click', (e) => {
+            if (!featuresUnlocked) return;
+
+            if (e.target.classList.contains('key') || e.target.classList.contains('modal-btn') || e.target.classList.contains('glow-button')) {
+                return;
+            }
+
+            const particle = document.createElement('div');
+            particle.classList.add('click-butterfly');
+            particle.innerText = customEmojis[Math.floor(Math.random() * customEmojis.length)];
+            particle.style.left = `${e.clientX}px`;
+            particle.style.top = `${e.clientY}px`;
+
+            const xMovement = (Math.random() * 90 - 45) + 'px';
+            const yMovement = (Math.random() * -50 - 20) + 'px';
+            const rotationDeg = (Math.random() * 80 - 40) + 'deg';
+            
+            particle.style.setProperty('--xMove', xMovement);
+            particle.style.setProperty('--yMove', yMovement);
+            particle.style.setProperty('--rot', rotationDeg);
+
+            document.body.appendChild(particle);
+            clickSound(650 + Math.random() * 200, 0.08);
+
+            setTimeout(() => particle.remove(), 800);
+        });
+
+        // --- CYCLES THROUGH 10 DISTINCT ANIMATION CLASSES ---
+        function playWithCat() {
+            const finalCat = document.getElementById('final-cat-head');
+            const speech = document.getElementById('final-speech');
+            
+            for(let i=0; i<10; i++) {
+                finalCat.classList.remove(`move-${i}`);
+            }
+            
+            void finalCat.offsetWidth; // Force rapid browser animation resets
+
+            const moveIndex = Math.floor(Math.random() * 10);
+            finalCat.classList.add(`move-${moveIndex}`);
+
+            speech.innerHTML = catHappySpeeches[Math.floor(Math.random() * catHappySpeeches.length)];
+            clickSound(800 + Math.random() * 300, 0.15);
+        }
+
         function pressKey(num) {
             if (enteredPIN.length >= 4) return;
             clickSound(580);
-            
             enteredPIN += num;
             updateDots();
-
             if (enteredPIN.length === 4) {
                 setTimeout(verifyPasscode, 250);
             }
@@ -1129,11 +1160,8 @@
         function updateDots() {
             for (let i = 1; i <= 4; i++) {
                 const dot = document.getElementById(`d-${i}`);
-                if (i <= enteredPIN.length) {
-                    dot.classList.add('filled');
-                } else {
-                    dot.classList.remove('filled');
-                }
+                if (i <= enteredPIN.length) dot.classList.add('filled');
+                else dot.classList.remove('filled');
             }
         }
 
@@ -1148,17 +1176,16 @@
                 catBubble.innerText = "Yay! Let's go! 🎉";
                 eyeL.style.borderRadius = "30% 30% 50% 50%";
                 eyer.style.borderRadius = "30% 30% 50% 50%";
-                
+                featuresUnlocked = true;
+
                 setTimeout(() => {
                     document.getElementById('lock-screen').classList.add('hidden');
                     launchCountdown();
                 }, 800);
-
             } else {
                 clickSound(220, 0.5);
                 catHead.classList.add('shake');
-                catBubble.innerText = "Wrong passcode! Try again! 🐾";
-                
+                catBubble.innerText = cuteErrorMessages[Math.floor(Math.random() * cuteErrorMessages.length)];
                 eyeL.style.background = "#ff477e";
                 eyer.style.background = "#ff477e";
 
@@ -1184,7 +1211,6 @@
 
             const timer = setInterval(() => {
                 countNum.classList.remove('show');
-                
                 setTimeout(() => {
                     count--;
                     if (count > 0) {
@@ -1197,7 +1223,6 @@
                         executeBoomTransition();
                     }
                 }, 400);
-
             }, 1200);
         }
 
@@ -1206,28 +1231,11 @@
             boomScreen.classList.add('active');
             clickSound(150, 0.8);
 
-            for (let i = 0; i < 80; i++) {
-                const conf = document.createElement('div');
-                conf.classList.add('confetti');
-                const colors = ['#ffd166', '#06d6a0', '#118ab2', '#ff477e', '#ffffff', '#ff9f1c'];
-                conf.style.setProperty('--bg', colors[Math.floor(Math.random() * colors.length)]);
-                conf.style.setProperty('--sz', `${Math.random() * 8 + 6}px`);
-                conf.style.setProperty('--rd', Math.random() > 0.5 ? '50%' : '0px');
-                conf.style.setProperty('--dur', `${Math.random() * 2 + 1.5}s`);
-                
-                conf.style.left = `${Math.random() * window.innerWidth}px`;
-                conf.style.top = `${Math.random() * (window.innerHeight * 0.4)}px`;
-                document.body.appendChild(conf);
-                setTimeout(() => conf.remove(), 3500);
-            }
-
-            const music = document.getElementById('bday-music');
-            music.play().catch(e => console.log("Audio track initialized."));
+            document.getElementById('bday-music').play().catch(e => console.log("Music setup context successfully."));
 
             setTimeout(() => {
                 document.getElementById('bday-scene').classList.add('active');
                 boomScreen.style.opacity = '0';
-                
                 setTimeout(() => {
                     boomScreen.classList.remove('active');
                     triggerFallingConfetti();
@@ -1235,6 +1243,7 @@
             }, 1500);
         }
 
+        /* Candle Logic */
         function blowCandles() {
             clickSound(400, 0.4);
             document.getElementById('flame-1').classList.add('blown-out');
@@ -1265,33 +1274,51 @@
         function goToSongPage() {
             clickSound(440, 0.2);
             document.getElementById('wish-popup-2').classList.remove('active');
-            
             setTimeout(() => {
                 document.getElementById('bday-scene').classList.remove('active');
                 document.getElementById('music-scene').classList.add('active');
             }, 400);
         }
 
+        /* --- 100+ CONTINUOUS NON-STOP EMOJI CONFETTI --- */
+        function createSingleConfetti(randomizeHeight) {
+            const conf = document.createElement('div');
+            conf.classList.add('confetti');
+            conf.innerText = customEmojis[Math.floor(Math.random() * customEmojis.length)];
+            
+            conf.style.setProperty('--sz', `${Math.random() * 14 + 16}px`); // Sweet readable emoji size
+            conf.style.setProperty('--dur', `${Math.random() * 3 + 4}s`);  // Gentle fall speeds
+            conf.style.setProperty('--rot', `${Math.random() * 360 - 180}deg`);
+            
+            conf.style.left = `${Math.random() * window.innerWidth}px`;
+            
+            // If true, spreads the initial 100 randomly across screen heights so they don't drop in a single line
+            if (randomizeHeight) {
+                conf.style.top = `${Math.random() * window.innerHeight}px`;
+            } else {
+                conf.style.top = `-40px`;
+            }
+            
+            document.body.appendChild(conf);
+            setTimeout(() => conf.remove(), 7000);
+        }
+
         function triggerFallingConfetti() {
+            // Immediately spawn 100 scattered emojis all over the screen space
+            for (let i = 0; i < 100; i++) {
+                createSingleConfetti(true);
+            }
+
+            // Infinite loop to continuously drop them down from the ceiling
             setInterval(() => {
                 const isBdayActive = document.getElementById('bday-scene').classList.contains('active');
                 const isMusicActive = document.getElementById('music-scene').classList.contains('active');
-                if(!isBdayActive && !isMusicActive) return;
+                
+                // Keep rendering if any of the main presentation scenes are open
+                if (!isBdayActive && !isMusicActive) return;
 
-                const conf = document.createElement('div');
-                conf.classList.add('confetti');
-                const colors = ['#ffd166', '#06d6a0', '#118ab2', '#ff477e', '#ffffff'];
-                conf.style.setProperty('--bg', colors[Math.floor(Math.random() * colors.length)]);
-                conf.style.setProperty('--sz', `${Math.random() * 6 + 5}px`);
-                conf.style.setProperty('--rd', Math.random() > 0.5 ? '50%' : '0px');
-                conf.style.setProperty('--dur', `${Math.random() * 3 + 3}s`);
-                
-                conf.style.left = `${Math.random() * window.innerWidth}px`;
-                conf.style.top = `-20px`;
-                
-                document.body.appendChild(conf);
-                setTimeout(() => conf.remove(), 6000);
-            }, 250);
+                createSingleConfetti(false);
+            }, 40); 
         }
     </script>
 </body>
